@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/banner.png" alt="LinkPulse API Banner" width="720" />
+</p>
+
 # LinkPulse — URL Shortener & Click Analytics API
 
 A lightweight, production-structured REST API built with **Node.js, Express, TypeScript, Zod, and MongoDB Atlas**.

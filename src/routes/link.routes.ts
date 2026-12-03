@@ -5,7 +5,7 @@ import { Link } from "../models/link.model";
 
 export const linkRouter = Router();
 
-const RESERVED_CODES = new Set(['api', 'health', 'docs']);
+const RESERVED_CODES = new Set(['api', 'health', 'docs', 'assets']);
 
 const createLinkSchema = z.object({
   originalUrl: z

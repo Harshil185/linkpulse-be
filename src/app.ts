@@ -7,6 +7,7 @@ import { linkRouter } from "./routes/link.routes";
 import { Link } from "./models/link.model";
 import { errorHandler } from "./middleware/error.middleware";
 import { swaggerDocument } from "./config/swagger";
+import path from 'path';
 
 export const app = express();
 
@@ -20,8 +21,14 @@ app.get("/", (_req: Request, res: Response) => {
   res.redirect("/docs");
 });
 
-// Swagger UI
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+// Serve static assets (logo & banner)
+app.use('/assets', express.static(path.join(process.cwd(), 'public')));
+
+// Swagger UI with custom title & favicon
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument, {
+  customSiteTitle: "LinkPulse API Docs",
+  customfavIcon: "/assets/logo-icon.png",
+}));
 
 // Health check endpoint
 app.get("/health", (_req: Request, res: Response) => {
