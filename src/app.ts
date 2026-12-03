@@ -1,16 +1,27 @@
 import express, { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import cors from "cors";
+import swaggerUi from 'swagger-ui-express';
 import { getDBStatus } from "./config/db";
 import { linkRouter } from "./routes/link.routes";
 import { Link } from "./models/link.model";
 import { errorHandler } from "./middleware/error.middleware";
+import { swaggerDocument } from "./config/swagger";
 
 export const app = express();
 
-app.use(helmet());
+// Disable CSP so Swagger UI assets load cleanly on hosted HTTPS domains
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json());
+
+// Root redirect -> interactive API docs
+app.get("/", (_req: Request, res: Response) => {
+  res.redirect("/docs");
+});
+
+// Swagger UI
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Health check endpoint
 app.get("/health", (_req: Request, res: Response) => {
