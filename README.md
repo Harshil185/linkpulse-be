@@ -2,8 +2,8 @@
 
 A lightweight, production-structured REST API built with **Node.js, Express, TypeScript, Zod, and MongoDB Atlas**.
 
-- **Live API Docs (Swagger):** `https://<YOUR-RENDER-URL>/docs`
-- **Health Endpoint:** `https://<YOUR-RENDER-URL>/health`
+- **Live API Docs (Swagger):** `https://https://linkpulse-be.onrender.com/docs`
+- **Health Endpoint:** `https://https://linkpulse-be.onrender.com/health`
 
 *(Note: Hosted on Render's free tier — the first request after inactivity may take ~30–50 seconds to cold-start.)*
 
